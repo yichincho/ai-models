@@ -1,0 +1,37 @@
+# ai-models
+
+所有專案共用的 AI 型號清單和呼叫程式，支援 Gemini、NVIDIA、DeepSeek。
+
+- **`models.json`**：每家廠商的候選型號（排在前面的優先），以及上次檢查的結果（`ok` / `busy` / `fail`、原因、回應時間）。App 啟動時從這裡讀，有新型號時只改這個檔，App 不用重新編譯。
+- **`scripts/probe.py`**：對每個型號送一句「Reply with OK.」，把結果寫回 `models.json`；也會列出金鑰看得到、但還沒加進清單的新型號（`discovered`）。
+- **`.github/workflows/probe.yml`**：每週一自動檢查一次，也可以到 Actions 手動按 **Run workflow**。
+- **`kotlin/`**：從 english_BBC 抽出來的呼叫程式（`AiClient.kt`、`AiCatalog.kt`），附測試，可以直接複製到其他 Kotlin / Android 專案。
+- **`.claude/skills/ai-model-check/`**：給 Claude 的流程說明。之後說「**請檢查模型**」，Claude 就會照著查新型號、更新清單、跑檢查、回報結果。
+
+## 第一次設定
+
+到 repo 的 **Settings → Secrets and variables → Actions → New repository secret**，加入：
+
+| Secret 名稱 | 金鑰 |
+| --- | --- |
+| `GEMINI_API_KEY` | Google AI Studio |
+| `NVIDIA_API_KEY` | build.nvidia.com |
+| `DEEPSEEK_API_KEY` | platform.deepseek.com |
+
+沒有設定的那一家會被略過，清單維持原樣。
+
+## 在其他專案使用
+
+- **Kotlin / Android**：複製 `kotlin/src/main/kotlin/ai/models/` 裡的兩個檔案，並把 `models.json` 放一份在 App 裡當離線備用。用法見 `SKILL.md` 的 B 段。
+- **其他語言**：請 Claude「照 ai-models 的 AiClient 寫法改寫成 Python / JS」，`SKILL.md` 列出了一定要保留的行為。
+- 在該專案的 `CLAUDE.md` 加一行：`AI 型號清單與呼叫方式：見 yichincho/ai-models（skill: ai-model-check）`。
+
+讀取網址：`https://raw.githubusercontent.com/yichincho/ai-models/main/models.json`
+
+## 開發
+
+```bash
+python3 -m unittest discover tests      # probe 腳本（用假的伺服器，不需要網路）
+./gradlew :kotlin:test                  # Kotlin 呼叫程式
+python3 scripts/probe.py                # 真的檢查（需要設好環境變數裡的金鑰）
+```
