@@ -22,11 +22,14 @@
 
 ## 在其他專案使用
 
+- **即時調用端點**：`https://raw.githubusercontent.com/yichincho/ai-models/main/models.json`
+- **主要調用專案**：[english_BBC](https://github.com/yichincho/english_BBC) 在 App 啟動時即透過 `AiCatalog.kt` 直接線上拉取本清單，模型變動時無需重新發布 APK。
 - **Kotlin / Android**：複製 `kotlin/src/main/kotlin/ai/models/` 裡的兩個檔案，並把 `models.json` 放一份在 App 裡當離線備用。用法見 `SKILL.md` 的 B 段。
-- **其他語言**：請 Claude「照 ai-models 的 AiClient 寫法改寫成 Python / JS」，`SKILL.md` 列出了一定要保留的行為。
-- 在該專案的 `CLAUDE.md` 加一行：`AI 型號清單與呼叫方式：見 yichincho/ai-models（skill: ai-model-check）`。
+- **其他語言**：可照 `AiClient` 寫法改寫成 Python / JS。
+- **AI 助手維護指令**：在任何專案中隨時只要對 AI 說：
+  > **「幫我更新 ai-models」** 或 **「幫我檢查目前最新可用的免費模型」**
 
-讀取網址：`https://raw.githubusercontent.com/yichincho/ai-models/main/models.json`
+  AI 即會自動盤點並更新本清單，推送到 GitHub 後所有串接的專案將自動生效。
 
 ## 開發
 
