@@ -65,61 +65,76 @@
         "minimaxai/minimax-m",
         "mistralai/mistral-large",
         "stepfun-ai/step-",
-        "moonshotai/kimi-"
+        "moonshotai/kimi-",
+        "meta/muse",
+        "poolside/",
+        "openai/gpt-oss",
+        "qwen/qwen3"
       ],
-      "recommended": "deepseek-ai/deepseek-v4.1-flash",
+      "recommended": "z-ai/glm-5.3-flash",
       "models": [
         {
-          "id": "deepseek-ai/deepseek-v4.1-flash",
-          "note": "Active Free Endpoint on build.nvidia.com",
-          "status": "unknown"
-        },
-        {
           "id": "z-ai/glm-5.3-flash",
-          "note": "Active Free Endpoint; fast chat & code",
+          "note": "Free Endpoint（2026-11 多個來源確認）；快速中文對話",
           "status": "unknown"
         },
         {
           "id": "minimaxai/minimax-m3.1-flash",
-          "note": "Active Free Endpoint verified in Nov 2026",
+          "note": "Free Endpoint（2026-11-25 確認）",
+          "status": "unknown"
+        },
+        {
+          "id": "moonshotai/kimi-k3.1-pro",
+          "note": "Kimi K3 下架後的新版（2026-12 新加入候選）",
+          "status": "unknown"
+        },
+        {
+          "id": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+          "note": "Free Endpoint；取代已下架的 Nemotron 3 Super",
           "status": "unknown"
         },
         {
           "id": "nvidia/nemotron-3-ultra-550b-a55b",
-          "note": "Active Free Endpoint flagship reasoning",
-          "status": "unknown"
-        },
-        {
-          "id": "nvidia/nemotron-3.5-lightning-30b-a3b",
-          "note": "Active Free Endpoint fast agent model",
-          "status": "unknown"
-        },
-        {
-          "id": "google/gemma-4-31b-it",
-          "note": "Active Free Endpoint",
-          "status": "unknown"
-        },
-        {
-          "id": "openai/gpt-oss-20b",
-          "note": "Active Free Endpoint open-weights",
+          "note": "Free Endpoint 旗艦推理模型，較慢",
           "status": "unknown"
         },
         {
           "id": "mistralai/mistral-large-4-1t-a52b",
-          "note": "Active Free Endpoint Mistral flagship",
+          "note": "Free Endpoint（2026-10-29 起）",
           "status": "unknown"
         },
         {
           "id": "stepfun-ai/step-5-preview",
-          "note": "Active Free Endpoint StepFun 600B preview",
+          "note": "Free Endpoint 預覽版；實際 ID 待檢查確認",
           "status": "unknown"
         },
         {
-          "id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
-          "note": "Active Free Endpoint nano reasoning",
+          "id": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "note": "Free Endpoint 小型快速模型",
+          "status": "unknown"
+        },
+        {
+          "id": "nvidia/nemotron-3.5-bolt-e4b",
+          "note": "Free Endpoint 極小型、最快",
+          "status": "unknown"
+        },
+        {
+          "id": "openai/gpt-oss-20b",
+          "note": "Free Endpoint 開源權重",
+          "status": "unknown"
+        },
+        {
+          "id": "deepseek-ai/deepseek-v4.1-flash",
+          "note": "據報 2026-11-16 免費端點已下架，待檢查確認後移除",
+          "status": "unknown"
+        },
+        {
+          "id": "google/gemma-4-31b-it",
+          "note": "據報 2026-11-24 免費端點已下架，待檢查確認後移除",
           "status": "unknown"
         }
-      ]
+      ],
+      "publicCheck": true
     },
     "DEEPSEEK": {
       "label": "DeepSeek",

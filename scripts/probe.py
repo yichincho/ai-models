@@ -7,7 +7,10 @@ For each provider whose API key is set (see its "keyEnv"), this
   3. sets "recommended" to the first candidate that answered (the list order is the preference),
   4. puts listed models that match "discover" but are not candidates yet into "discovered",
      so an agent can decide whether to add them.
-Providers without a key are left exactly as they were.
+Providers without a key are left exactly as they were, except those with "publicCheck": true
+(NVIDIA): their model list is public, and a chat sent without a key answers 401 for a live model
+but 410 (end of life) or 404 for a retired one. That marks retired models "fail" and leaves live
+ones "unknown" (still selectable in the apps), without spending any key.
 
 Only the standard library is used, so it runs anywhere Python 3.9+ runs.
 
@@ -59,7 +62,7 @@ def list_models(p, key):
         o = request(f"{p['baseUrl']}/v1beta/models?pageSize=1000", {"x-goog-api-key": key})
         return [m["name"].removeprefix("models/") for m in o.get("models", [])
                 if "generateContent" in m.get("supportedGenerationMethods", [])]
-    o = request(f"{p['baseUrl']}/models", {"Authorization": f"Bearer {key}"})
+    o = request(f"{p['baseUrl']}/models", {"Authorization": f"Bearer {key}"} if key else {})
     return sorted(m["id"] for m in o.get("data", []) if m.get("id"))
 
 
@@ -98,9 +101,47 @@ def discover(name, p, listed):
     return sorted(found)[:MAX_DISCOVERED]
 
 
+def keyless_status(p, model, listed):
+    """(status, reason) from a chat without a key: 401/403 means the model is still served."""
+    try:
+        request(f"{p['baseUrl']}/chat/completions", {},
+                {"model": model, "max_tokens": 1, "messages": [{"role": "user", "content": "OK"}]})
+        return "unknown", "未用金鑰檢查：模型仍在線上"
+    except ApiError as e:
+        if e.code in (401, 403):
+            if model in listed:
+                return "unknown", "未用金鑰檢查：模型仍在線上（需設定金鑰才能實測）"
+            return "fail", "不在 NVIDIA 模型清單中，型號可能拼錯"
+        if e.code in (404, 410):
+            return "fail", str(e)
+        return None, str(e)
+
+
+def run_keyless(name, p, now):
+    try:
+        listed = list_models(p, "")
+    except ApiError as e:
+        p["lastRun"] = {"at": now, "result": f"keyless: could not list models: {e}"}
+        return f"{name}: keyless check could not list models ({e})"
+    for m in p["models"]:
+        status, reason = keyless_status(p, m["id"], listed)
+        if status:
+            m.update(status=status, reason=reason, listed=m["id"] in listed, checkedAt=now)
+        time.sleep(PAUSE_SEC)
+    alive = [m["id"] for m in p["models"] if m.get("status") != "fail" and m.get("listed")]
+    if alive and not any(m.get("status") == "ok" for m in p["models"]):
+        p["recommended"] = alive[0]
+    p["discovered"] = discover(name, p, listed)
+    gone = sum(m.get("status") == "fail" for m in p["models"])
+    p["lastRun"] = {"at": now, "result": f"keyless: {len(alive)} live, {gone} retired or wrong"}
+    return f"{name}: keyless check, {len(alive)} live, {gone} retired or wrong, recommended {p['recommended']}"
+
+
 def run_provider(name, p, now):
     key = os.environ.get(p["keyEnv"], "").strip()
     if not key:
+        if p.get("publicCheck"):
+            return run_keyless(name, p, now)
         return f"{name}: skipped, {p['keyEnv']} is not set"
     try:
         listed = list_models(p, key)
@@ -141,7 +182,7 @@ def main():
         catalog = json.load(f)
     now = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     lines = [run_provider(name, p, now) for name, p in catalog["providers"].items()]
-    if any("skipped" not in line for line in lines):
+    if any("skipped" not in line and "could not" not in line for line in lines):
         catalog["updatedAt"] = now[:10]
     with open(path, "w", encoding="utf-8") as f:
         json.dump(catalog, f, ensure_ascii=False, indent=2)

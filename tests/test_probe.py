@@ -36,6 +36,10 @@ class Fake(BaseHTTPRequestHandler):
 
     def do_POST(self):
         body = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
+        if self.path == "/v1/chat/completions" and "Authorization" not in self.headers:
+            if body["model"] == "vendor/retired":
+                return self.reply(410, {"detail": "The model 'vendor/retired' has reached its end of life"})
+            return self.reply(401, {"detail": "Authentication required"})
         if self.path == "/v1/chat/completions":
             model = body["model"]
             if model == "vendor/good":
@@ -63,6 +67,9 @@ class ProbeTest(unittest.TestCase):
                     "models": [{"id": "gemini-9-flash"}, {"id": "gemini-8-flash"}]},
             "NOKEY": {"label": "N", "format": "openai", "baseUrl": f"{base}/v1", "keyEnv": "UNSET_KEY_FOR_TEST",
                       "recommended": "keep-me", "models": [{"id": "a", "status": "unknown"}]},
+            "PUBLIC": {"label": "P", "format": "openai", "baseUrl": f"{base}/v1", "keyEnv": "UNSET_KEY_FOR_TEST",
+                       "publicCheck": True, "discover": ["vendor/new"], "recommended": "vendor/retired",
+                       "models": [{"id": "vendor/retired"}, {"id": "vendor/typo"}, {"id": "vendor/good"}]},
         }}
         probe.PAUSE_SEC = 0
         probe.time.sleep = lambda s: None
@@ -102,6 +109,14 @@ class ProbeTest(unittest.TestCase):
 
     def test_provider_without_key_is_untouched(self):
         self.assertEqual(self.catalog["providers"]["NOKEY"], self.result["NOKEY"])
+
+    def test_keyless_public_check(self):
+        self.assertEqual("fail", self.status("PUBLIC", "vendor/retired")["status"])
+        self.assertIn("end of life", self.status("PUBLIC", "vendor/retired")["reason"])
+        self.assertEqual("fail", self.status("PUBLIC", "vendor/typo")["status"])
+        self.assertEqual("unknown", self.status("PUBLIC", "vendor/good")["status"])
+        self.assertEqual("vendor/good", self.result["PUBLIC"]["recommended"])
+        self.assertEqual(["vendor/new-1"], self.result["PUBLIC"]["discovered"])
 
 
 if __name__ == "__main__":
