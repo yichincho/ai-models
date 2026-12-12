@@ -10,7 +10,13 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "scripts"))
 import probe  # noqa: E402
 
-LISTED = ["vendor/good", "vendor/gone", "vendor/busy", "vendor/new-1", "other/x"]
+LISTED = ["vendor/good", "vendor/gone", "vendor/busy", "vendor/new-1", "other/x",
+          "vendor/paid", "vendor/free-chat-2.5", "vendor/free-embed-1b"]
+NGC = {"params": {}, "resultTotal": 3, "results": [{"groupValue": "ENDPOINT", "resources": [
+    {"resourceId": "org/good", "name": "good", "labels": [{"key": "general", "values": ["Free Endpoint"]}]},
+    {"resourceId": "org/free-chat-2_5", "name": "free-chat-2_5", "labels": [{"key": "general", "values": ["Free Endpoint"]}]},
+    {"resourceId": "org/free-embed-1b", "name": "free-embed-1b", "labels": [{"key": "general", "values": ["Free Endpoint"]}]},
+]}]}
 GEMINI_LISTED = ["gemini-9-flash", "gemini-9-flash-image", "gemini-8-flash"]
 
 
@@ -27,6 +33,8 @@ class Fake(BaseHTTPRequestHandler):
         self.wfile.write(data)
 
     def do_GET(self):
+        if self.path.startswith("/ngc"):
+            return self.reply(200, NGC)
         if self.path == "/v1/models":
             return self.reply(200, {"data": [{"id": m} for m in LISTED]})
         if self.path.startswith("/v1beta/models"):
@@ -70,6 +78,9 @@ class ProbeTest(unittest.TestCase):
             "PUBLIC": {"label": "P", "format": "openai", "baseUrl": f"{base}/v1", "keyEnv": "UNSET_KEY_FOR_TEST",
                        "publicCheck": True, "discover": ["vendor/new"], "recommended": "vendor/retired",
                        "models": [{"id": "vendor/retired"}, {"id": "vendor/typo"}, {"id": "vendor/good"}]},
+            "FREECAT": {"label": "F", "format": "openai", "baseUrl": f"{base}/v1", "keyEnv": "UNSET_KEY_FOR_TEST",
+                        "publicCheck": True, "freeCatalogUrl": f"{base}/ngc", "discover": [], "recommended": "vendor/paid",
+                        "models": [{"id": "vendor/paid"}, {"id": "vendor/good"}]},
         }}
         probe.PAUSE_SEC = 0
         probe.time.sleep = lambda s: None
@@ -101,7 +112,7 @@ class ProbeTest(unittest.TestCase):
         self.assertEqual("gemini-8-flash", self.result["GEM"]["recommended"])
 
     def test_discovered_new_matching_models(self):
-        self.assertEqual(["vendor/new-1"], self.result["OPENAI_LIKE"]["discovered"])
+        self.assertEqual(["vendor/free-chat-2.5", "vendor/free-embed-1b", "vendor/new-1", "vendor/paid"], self.result["OPENAI_LIKE"]["discovered"])
         self.assertEqual([], self.result["GEM"]["discovered"])  # the image model is filtered out
 
     def test_listed_flag(self):
@@ -117,6 +128,19 @@ class ProbeTest(unittest.TestCase):
         self.assertEqual("unknown", self.status("PUBLIC", "vendor/good")["status"])
         self.assertEqual("vendor/good", self.result["PUBLIC"]["recommended"])
         self.assertEqual(["vendor/new-1"], self.result["PUBLIC"]["discovered"])
+
+    def test_free_catalog(self):
+        self.assertEqual("fail", self.status("FREECAT", "vendor/paid")["status"])
+        self.assertFalse(self.status("FREECAT", "vendor/paid")["free"])
+        self.assertTrue(self.status("FREECAT", "vendor/good")["free"])
+        self.assertEqual("unknown", self.status("FREECAT", "vendor/good")["status"])
+        self.assertEqual("vendor/good", self.result["FREECAT"]["recommended"])
+        # new free chat model found (2.5 vs 2_5 spelling), embeddings left out
+        self.assertEqual(["vendor/free-chat-2.5"], self.result["FREECAT"]["discovered"])
+
+    def test_slug_matches_ngc_names(self):
+        self.assertEqual(probe.slug("z-ai/glm-5.3-flash"), probe.slug("glm-5-3-flash"))
+        self.assertEqual(probe.slug("moonshotai/kimi-k3.1-pro"), probe.slug("kimi-k3_1-pro"))
 
 
 if __name__ == "__main__":

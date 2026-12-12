@@ -20,6 +20,13 @@
 
 沒有設定的那一家會被略過，清單維持原樣。
 
+**NVIDIA 不設金鑰也能檢查**（不想把金鑰放到 GitHub 時）：
+
+- 模型清單用 NVIDIA 公開的 `/v1/models`。
+- 不帶金鑰送一句話：模型還在會回 401（標成 `unknown`，App 照樣能選），已下架會回 410／404（標成 `fail`，附下架日期）。
+- 「是否免費」用 NVIDIA 公開的模型目錄（`freeCatalogUrl`，就是 build.nvidia.com 上「Free Endpoint」篩選的資料）。每個型號會多一個 `free` 欄位；不再免費的標成 `fail`；新出現的免費聊天模型列在 `discovered`。
+- 只有「實際對話是否成功、回應多快」需要金鑰才測得到。
+
 ## 在其他專案使用
 
 - **即時調用端點**：`https://raw.githubusercontent.com/yichincho/ai-models/main/models.json`

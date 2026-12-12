@@ -11,6 +11,9 @@ Providers without a key are left exactly as they were, except those with "public
 (NVIDIA): their model list is public, and a chat sent without a key answers 401 for a live model
 but 410 (end of life) or 404 for a retired one. That marks retired models "fail" and leaves live
 ones "unknown" (still selectable in the apps), without spending any key.
+With "freeCatalogUrl" (NVIDIA's public NGC catalog of "Free Endpoint" models, no key needed), every
+candidate also gets "free": true/false; a live model that is no longer free is marked "fail", and
+"discovered" lists only new free chat models.
 
 Only the standard library is used, so it runs anywhere Python 3.9+ runs.
 
@@ -30,6 +33,8 @@ PAUSE_SEC = 2.0
 RETRY_CODES = {429, 500, 502, 503, 504}
 GEMINI_UNWANTED = ("image", "tts", "live", "audio", "embedding", "robotics", "computer", "native")
 MAX_DISCOVERED = 30
+NOT_CHAT = ("embed", "rerank", "safety", "guard", "parse", "pii", "translate", "cosmos", "vision", "-vl-",
+            "speaker", "pose", "proteina", "detector", "studiovoice", "bnr", "kumo", "ising", "decider")
 
 
 class ApiError(Exception):
@@ -93,9 +98,53 @@ def probe(p, key, model):
     return "fail", "unreachable", None
 
 
-def discover(name, p, listed):
+def slug(model_id):
+    """NGC names "glm-5-3-flash" / "kimi-k3_1-pro" for API ids "z-ai/glm-5.3-flash" / "moonshotai/kimi-k3.1-pro"."""
+    return model_id.rsplit("/", 1)[-1].lower().replace(".", "-").replace("_", "-")
+
+
+def free_catalog(p):
+    """Slugs of models NVIDIA marks "Free Endpoint" in its public catalog, or None if it could not be read."""
+    url = p.get("freeCatalogUrl")
+    if not url:
+        return None
+    try:
+        o = request(url, {})
+    except ApiError as e:
+        print(f"free catalog unavailable: {e}")
+        return None
+    found = set()
+
+    def walk(x):
+        if isinstance(x, dict):
+            if x.get("resourceId") and x.get("name"):
+                labels = json.dumps(x.get("labels", ""))
+                if "Free Endpoint" in labels or "nim_type_preview" in labels:
+                    found.add(slug(x["name"]))
+            for v in x.values():
+                walk(v)
+        elif isinstance(x, list):
+            for v in x:
+                walk(v)
+    walk(o)
+    return found or None
+
+
+def mark_free(p, free):
+    """Records "free" per model; a live model that left the free list cannot be used with a free key."""
+    if free is None:
+        return
+    for m in p["models"]:
+        m["free"] = slug(m["id"]) in free
+        if not m["free"] and m.get("status") != "fail":
+            m.update(status="fail", reason="已不是 NVIDIA 免費端點（Free Endpoint）")
+
+
+def discover(name, p, listed, free=None):
     known = {m["id"] for m in p["models"]}
     found = [m for m in listed if m not in known and any(d in m for d in p.get("discover", []))]
+    if free is not None:
+        found = [m for m in listed if m not in known and slug(m) in free and not any(b in m for b in NOT_CHAT)]
     if p["format"] == "gemini":
         found = [m for m in found if not any(u in m for u in GEMINI_UNWANTED)]
     return sorted(found)[:MAX_DISCOVERED]
@@ -128,10 +177,12 @@ def run_keyless(name, p, now):
         if status:
             m.update(status=status, reason=reason, listed=m["id"] in listed, checkedAt=now)
         time.sleep(PAUSE_SEC)
+    free = free_catalog(p)
+    mark_free(p, free)
     alive = [m["id"] for m in p["models"] if m.get("status") != "fail" and m.get("listed")]
     if alive and not any(m.get("status") == "ok" for m in p["models"]):
         p["recommended"] = alive[0]
-    p["discovered"] = discover(name, p, listed)
+    p["discovered"] = discover(name, p, listed, free)
     gone = sum(m.get("status") == "fail" for m in p["models"])
     p["lastRun"] = {"at": now, "result": f"keyless: {len(alive)} live, {gone} retired or wrong"}
     return f"{name}: keyless check, {len(alive)} live, {gone} retired or wrong, recommended {p['recommended']}"
@@ -154,10 +205,12 @@ def run_provider(name, p, now):
         m.update(status=status, reason=reason, latencyMs=latency, listed=m["id"] in listed, checkedAt=now)
         time.sleep(PAUSE_SEC)
 
+    free = free_catalog(p)
+    mark_free(p, free)
     ok = [m["id"] for m in p["models"] if m["status"] == "ok"]
     if ok:
         p["recommended"] = ok[0]
-    p["discovered"] = discover(name, p, listed)
+    p["discovered"] = discover(name, p, listed, free)
     p["lastRun"] = {"at": now, "result": f"{len(ok)}/{len(p['models'])} ok"}
     return f"{name}: {len(ok)}/{len(p['models'])} ok, recommended {p['recommended']}"
 

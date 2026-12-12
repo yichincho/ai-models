@@ -157,7 +157,8 @@
       "lastRun": {
         "at": "2026-12-12T09:28:45Z",
         "result": "keyless: 9 live, 9 retired or wrong"
-      }
+      },
+      "freeCatalogUrl": "https://api.ngc.nvidia.com/v2/search/catalog/resources/ENDPOINT?q=%7B%22filters%22%3A%5B%7B%22field%22%3A%22label%22%2C%22value%22%3A%22nim_type_preview%22%7D%5D%2C%22page%22%3A0%2C%22pageSize%22%3A200%2C%22query%22%3A%22%2A%22%7D"
     },
     "DEEPSEEK": {
       "label": "DeepSeek",
