@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-11-14",
+  "updatedAt": "2026-12-12",
   "providers": {
     "GEMINI": {
       "label": "Gemini",
@@ -76,65 +76,112 @@
         {
           "id": "z-ai/glm-5.3-flash",
           "note": "Free Endpoint（2026-11 多個來源確認）；快速中文對話",
-          "status": "unknown"
+          "status": "unknown",
+          "reason": "未用金鑰檢查：模型仍在線上（需設定金鑰才能實測）",
+          "listed": true,
+          "checkedAt": "2026-12-12T09:26:11Z"
         },
         {
           "id": "minimaxai/minimax-m3.1-flash",
           "note": "Free Endpoint（2026-11-25 確認）",
-          "status": "unknown"
+          "status": "unknown",
+          "reason": "未用金鑰檢查：模型仍在線上（需設定金鑰才能實測）",
+          "listed": true,
+          "checkedAt": "2026-12-12T09:26:11Z"
         },
         {
           "id": "moonshotai/kimi-k3.1-pro",
           "note": "Kimi K3 下架後的新版（2026-12 新加入候選）",
-          "status": "unknown"
+          "status": "unknown",
+          "reason": "未用金鑰檢查：模型仍在線上（需設定金鑰才能實測）",
+          "listed": true,
+          "checkedAt": "2026-12-12T09:26:11Z"
         },
         {
           "id": "nvidia/nemotron-3.5-super-vl-120b-a12b",
           "note": "Free Endpoint；取代已下架的 Nemotron 3 Super",
-          "status": "unknown"
+          "status": "unknown",
+          "reason": "未用金鑰檢查：模型仍在線上（需設定金鑰才能實測）",
+          "listed": true,
+          "checkedAt": "2026-12-12T09:26:11Z"
         },
         {
           "id": "nvidia/nemotron-3-ultra-550b-a55b",
           "note": "Free Endpoint 旗艦推理模型，較慢",
-          "status": "unknown"
+          "status": "unknown",
+          "reason": "未用金鑰檢查：模型仍在線上（需設定金鑰才能實測）",
+          "listed": true,
+          "checkedAt": "2026-12-12T09:26:11Z"
         },
         {
           "id": "mistralai/mistral-large-4-1t-a52b",
           "note": "Free Endpoint（2026-10-29 起）",
-          "status": "unknown"
+          "status": "unknown",
+          "reason": "未用金鑰檢查：模型仍在線上（需設定金鑰才能實測）",
+          "listed": true,
+          "checkedAt": "2026-12-12T09:26:11Z"
         },
         {
           "id": "stepfun-ai/step-5-preview",
           "note": "Free Endpoint 預覽版；實際 ID 待檢查確認",
-          "status": "unknown"
+          "status": "unknown",
+          "reason": "未用金鑰檢查：模型仍在線上（需設定金鑰才能實測）",
+          "listed": true,
+          "checkedAt": "2026-12-12T09:26:11Z"
         },
         {
           "id": "nvidia/nemotron-3.5-lightning-30b-a3b",
           "note": "Free Endpoint 小型快速模型",
-          "status": "unknown"
+          "status": "unknown",
+          "reason": "未用金鑰檢查：模型仍在線上（需設定金鑰才能實測）",
+          "listed": true,
+          "checkedAt": "2026-12-12T09:26:11Z"
         },
         {
           "id": "nvidia/nemotron-3.5-bolt-e4b",
           "note": "Free Endpoint 極小型、最快",
-          "status": "unknown"
+          "status": "unknown",
+          "reason": "未用金鑰檢查：模型仍在線上（需設定金鑰才能實測）",
+          "listed": true,
+          "checkedAt": "2026-12-12T09:26:11Z"
         },
         {
           "id": "openai/gpt-oss-20b",
           "note": "Free Endpoint 開源權重",
-          "status": "unknown"
+          "status": "fail",
+          "reason": "HTTP 410: The model 'openai/gpt-oss-20b' has reached its end of life on 2026-11-18T08:00:00Z and is no longer available.",
+          "listed": false,
+          "checkedAt": "2026-12-12T09:26:11Z"
         },
         {
           "id": "deepseek-ai/deepseek-v4.1-flash",
           "note": "據報 2026-11-16 免費端點已下架，待檢查確認後移除",
-          "status": "unknown"
+          "status": "fail",
+          "reason": "HTTP 410: The model 'deepseek-ai/deepseek-v4.1-flash' has reached its end of life on 2026-11-16T08:00:00Z and is no longer available.",
+          "listed": false,
+          "checkedAt": "2026-12-12T09:26:11Z"
         },
         {
           "id": "google/gemma-4-31b-it",
           "note": "據報 2026-11-24 免費端點已下架，待檢查確認後移除",
-          "status": "unknown"
+          "status": "fail",
+          "reason": "HTTP 410: The model 'google/gemma-4-31b-it' has reached its end of life on 2026-11-24T09:00:00Z and is no longer available.",
+          "listed": false,
+          "checkedAt": "2026-12-12T09:26:11Z"
         }
       ],
-      "publicCheck": true
+      "publicCheck": true,
+      "discovered": [
+        "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+        "nvidia/nemotron-3.5-content-safety",
+        "nvidia/nemotron-3.5-embed-1b",
+        "nvidia/nemotron-3.5-embed-8b",
+        "poolside/laguna-xs-2.1"
+      ],
+      "lastRun": {
+        "at": "2026-12-12T09:26:11Z",
+        "result": "keyless: 9 live, 3 retired or wrong"
+      }
     },
     "DEEPSEEK": {
       "label": "DeepSeek",
