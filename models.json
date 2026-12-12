@@ -79,7 +79,8 @@
           "status": "unknown",
           "reason": "未用金鑰檢查：模型仍在線上（需設定金鑰才能實測）",
           "listed": true,
-          "checkedAt": "2026-12-12T09:28:45Z"
+          "checkedAt": "2026-12-12T09:40:33Z",
+          "free": true
         },
         {
           "id": "minimaxai/minimax-m3.1-flash",
@@ -87,7 +88,8 @@
           "status": "unknown",
           "reason": "未用金鑰檢查：模型仍在線上（需設定金鑰才能實測）",
           "listed": true,
-          "checkedAt": "2026-12-12T09:28:45Z"
+          "checkedAt": "2026-12-12T09:40:33Z",
+          "free": true
         },
         {
           "id": "moonshotai/kimi-k3.1-pro",
@@ -95,7 +97,8 @@
           "status": "unknown",
           "reason": "未用金鑰檢查：模型仍在線上（需設定金鑰才能實測）",
           "listed": true,
-          "checkedAt": "2026-12-12T09:28:45Z"
+          "checkedAt": "2026-12-12T09:40:33Z",
+          "free": true
         },
         {
           "id": "nvidia/nemotron-3.5-super-vl-120b-a12b",
@@ -103,7 +106,8 @@
           "status": "unknown",
           "reason": "未用金鑰檢查：模型仍在線上（需設定金鑰才能實測）",
           "listed": true,
-          "checkedAt": "2026-12-12T09:28:45Z"
+          "checkedAt": "2026-12-12T09:40:33Z",
+          "free": true
         },
         {
           "id": "nvidia/nemotron-3-ultra-550b-a55b",
@@ -111,7 +115,8 @@
           "status": "unknown",
           "reason": "未用金鑰檢查：模型仍在線上（需設定金鑰才能實測）",
           "listed": true,
-          "checkedAt": "2026-12-12T09:28:45Z"
+          "checkedAt": "2026-12-12T09:40:33Z",
+          "free": true
         },
         {
           "id": "mistralai/mistral-large-4-1t-a52b",
@@ -119,7 +124,8 @@
           "status": "unknown",
           "reason": "未用金鑰檢查：模型仍在線上（需設定金鑰才能實測）",
           "listed": true,
-          "checkedAt": "2026-12-12T09:28:45Z"
+          "checkedAt": "2026-12-12T09:40:33Z",
+          "free": true
         },
         {
           "id": "stepfun-ai/step-5-preview",
@@ -127,7 +133,8 @@
           "status": "unknown",
           "reason": "未用金鑰檢查：模型仍在線上（需設定金鑰才能實測）",
           "listed": true,
-          "checkedAt": "2026-12-12T09:28:45Z"
+          "checkedAt": "2026-12-12T09:40:33Z",
+          "free": true
         },
         {
           "id": "nvidia/nemotron-3.5-lightning-30b-a3b",
@@ -135,7 +142,8 @@
           "status": "unknown",
           "reason": "未用金鑰檢查：模型仍在線上（需設定金鑰才能實測）",
           "listed": true,
-          "checkedAt": "2026-12-12T09:28:45Z"
+          "checkedAt": "2026-12-12T09:40:33Z",
+          "free": true
         },
         {
           "id": "nvidia/nemotron-3.5-bolt-e4b",
@@ -143,20 +151,20 @@
           "status": "unknown",
           "reason": "未用金鑰檢查：模型仍在線上（需設定金鑰才能實測）",
           "listed": true,
-          "checkedAt": "2026-12-12T09:28:45Z"
+          "checkedAt": "2026-12-12T09:40:33Z",
+          "free": true
         }
       ],
       "publicCheck": true,
       "discovered": [
         "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
-        "nvidia/nemotron-3.5-content-safety",
-        "nvidia/nemotron-3.5-embed-1b",
-        "nvidia/nemotron-3.5-embed-8b",
-        "poolside/laguna-xs-2.1"
+        "poolside/laguna-xs-2.1",
+        "thinkingmachines/inkling-2-mini",
+        "thinkingmachines/inkling-2-small"
       ],
       "lastRun": {
-        "at": "2026-12-12T09:28:45Z",
-        "result": "keyless: 9 live, 9 retired or wrong"
+        "at": "2026-12-12T09:40:33Z",
+        "result": "keyless: 9 live, 0 retired or wrong"
       },
       "freeCatalogUrl": "https://api.ngc.nvidia.com/v2/search/catalog/resources/ENDPOINT?q=%7B%22filters%22%3A%5B%7B%22field%22%3A%22label%22%2C%22value%22%3A%22nim_type_preview%22%7D%5D%2C%22page%22%3A0%2C%22pageSize%22%3A200%2C%22query%22%3A%22%2A%22%7D"
     },
