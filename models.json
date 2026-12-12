@@ -168,6 +168,36 @@
           "reason": "HTTP 410: The model 'google/gemma-4-31b-it' has reached its end of life on 2026-11-24T09:00:00Z and is no longer available.",
           "listed": false,
           "checkedAt": "2026-12-12T09:26:11Z"
+        },
+        {
+          "id": "meta/llama-3.3-70b-instruct",
+          "note": "Boshi 舊預設，暫時加入以確認是否下架",
+          "status": "unknown"
+        },
+        {
+          "id": "meta/llama-4-maverick-17b-128e-instruct",
+          "note": "Boshi 舊預設，暫時加入以確認是否下架",
+          "status": "unknown"
+        },
+        {
+          "id": "qwen/qwen3.5-397b-a17b",
+          "note": "Boshi 舊預設，暫時加入以確認是否下架",
+          "status": "unknown"
+        },
+        {
+          "id": "deepseek-ai/deepseek-v3.1",
+          "note": "Boshi 舊預設，暫時加入以確認是否下架",
+          "status": "unknown"
+        },
+        {
+          "id": "moonshotai/kimi-k2-instruct",
+          "note": "Boshi 舊預設，暫時加入以確認是否下架",
+          "status": "unknown"
+        },
+        {
+          "id": "openai/gpt-oss-120b",
+          "note": "Boshi 舊預設，暫時加入以確認是否下架",
+          "status": "unknown"
         }
       ],
       "publicCheck": true,
