@@ -91,7 +91,7 @@
         },
         {
           "id": "moonshotai/kimi-k3.1-pro",
-          "note": "Kimi K3 下架後的新版（2026-12 新加入候選）",
+          "note": "Kimi K3 下架後的新版",
           "status": "unknown",
           "reason": "未用金鑰檢查：模型仍在線上（需設定金鑰才能實測）",
           "listed": true,
@@ -123,7 +123,7 @@
         },
         {
           "id": "stepfun-ai/step-5-preview",
-          "note": "Free Endpoint 預覽版；實際 ID 待檢查確認",
+          "note": "Free Endpoint 預覽版",
           "status": "unknown",
           "reason": "未用金鑰檢查：模型仍在線上（需設定金鑰才能實測）",
           "listed": true,
@@ -143,78 +143,6 @@
           "status": "unknown",
           "reason": "未用金鑰檢查：模型仍在線上（需設定金鑰才能實測）",
           "listed": true,
-          "checkedAt": "2026-12-12T09:28:45Z"
-        },
-        {
-          "id": "openai/gpt-oss-20b",
-          "note": "Free Endpoint 開源權重",
-          "status": "fail",
-          "reason": "HTTP 410: The model 'openai/gpt-oss-20b' has reached its end of life on 2026-11-18T08:00:00Z and is no longer available.",
-          "listed": false,
-          "checkedAt": "2026-12-12T09:28:45Z"
-        },
-        {
-          "id": "deepseek-ai/deepseek-v4.1-flash",
-          "note": "據報 2026-11-16 免費端點已下架，待檢查確認後移除",
-          "status": "fail",
-          "reason": "HTTP 410: The model 'deepseek-ai/deepseek-v4.1-flash' has reached its end of life on 2026-11-16T08:00:00Z and is no longer available.",
-          "listed": false,
-          "checkedAt": "2026-12-12T09:28:45Z"
-        },
-        {
-          "id": "google/gemma-4-31b-it",
-          "note": "據報 2026-11-24 免費端點已下架，待檢查確認後移除",
-          "status": "fail",
-          "reason": "HTTP 410: The model 'google/gemma-4-31b-it' has reached its end of life on 2026-11-24T09:00:00Z and is no longer available.",
-          "listed": false,
-          "checkedAt": "2026-12-12T09:28:45Z"
-        },
-        {
-          "id": "meta/llama-3.3-70b-instruct",
-          "note": "Boshi 舊預設，暫時加入以確認是否下架",
-          "status": "fail",
-          "reason": "HTTP 410: The model 'meta/llama-3.3-70b-instruct' has reached its end of life on 2026-08-26T09:00:00Z and is no longer available.",
-          "listed": false,
-          "checkedAt": "2026-12-12T09:28:45Z"
-        },
-        {
-          "id": "meta/llama-4-maverick-17b-128e-instruct",
-          "note": "Boshi 舊預設，暫時加入以確認是否下架",
-          "status": "fail",
-          "reason": "HTTP 410: The model 'meta/llama-4-maverick-17b-128e-instruct' has reached its end of life on 2026-07-27T00:00:00Z and is no longer available.",
-          "listed": false,
-          "checkedAt": "2026-12-12T09:28:45Z"
-        },
-        {
-          "id": "qwen/qwen3.5-397b-a17b",
-          "note": "Boshi 舊預設，暫時加入以確認是否下架",
-          "status": "fail",
-          "reason": "HTTP 410: The model 'qwen/qwen3.5-397b-a17b' has reached its end of life on 2026-07-27T00:00:00Z and is no longer available.",
-          "listed": false,
-          "checkedAt": "2026-12-12T09:28:45Z"
-        },
-        {
-          "id": "deepseek-ai/deepseek-v3.1",
-          "note": "Boshi 舊預設，暫時加入以確認是否下架",
-          "status": "fail",
-          "reason": "HTTP 404: 404 page not found\n",
-          "listed": false,
-          "checkedAt": "2026-12-12T09:28:45Z"
-        },
-        {
-          "id": "moonshotai/kimi-k2-instruct",
-          "note": "Boshi 舊預設，暫時加入以確認是否下架",
-          "status": "fail",
-          "reason": "HTTP 410: The model 'moonshotai/kimi-k2-instruct' has reached its end of life on 2026-05-12T00:00:00Z and is no longer available.",
-          "listed": false,
-          "checkedAt": "2026-12-12T09:28:45Z"
-        },
-        {
-          "id": "openai/gpt-oss-120b",
-          "note": "Boshi 舊預設，暫時加入以確認是否下架",
-          "status": "fail",
-          "reason": "HTTP 410: The model 'openai/gpt-oss-120b' has reached its end of life on 2026-09-03T08:00:00Z and is no longer available.",
-          "listed": false,
           "checkedAt": "2026-12-12T09:28:45Z"
         }
       ],
