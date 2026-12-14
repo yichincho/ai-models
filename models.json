@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-12",
+  "updatedAt": "2026-12-14",
   "providers": {
     "GEMINI": {
       "label": "Gemini",
@@ -79,7 +79,7 @@
           "status": "unknown",
           "reason": "未用金鑰檢查：模型仍在線上（需設定金鑰才能實測）",
           "listed": true,
-          "checkedAt": "2026-12-12T09:40:33Z",
+          "checkedAt": "2026-12-14T15:42:42Z",
           "free": true
         },
         {
@@ -88,7 +88,7 @@
           "status": "unknown",
           "reason": "未用金鑰檢查：模型仍在線上（需設定金鑰才能實測）",
           "listed": true,
-          "checkedAt": "2026-12-12T09:40:33Z",
+          "checkedAt": "2026-12-14T15:42:42Z",
           "free": true
         },
         {
@@ -97,7 +97,7 @@
           "status": "unknown",
           "reason": "未用金鑰檢查：模型仍在線上（需設定金鑰才能實測）",
           "listed": true,
-          "checkedAt": "2026-12-12T09:40:33Z",
+          "checkedAt": "2026-12-14T15:42:42Z",
           "free": true
         },
         {
@@ -106,7 +106,7 @@
           "status": "unknown",
           "reason": "未用金鑰檢查：模型仍在線上（需設定金鑰才能實測）",
           "listed": true,
-          "checkedAt": "2026-12-12T09:40:33Z",
+          "checkedAt": "2026-12-14T15:42:42Z",
           "free": true
         },
         {
@@ -115,7 +115,7 @@
           "status": "unknown",
           "reason": "未用金鑰檢查：模型仍在線上（需設定金鑰才能實測）",
           "listed": true,
-          "checkedAt": "2026-12-12T09:40:33Z",
+          "checkedAt": "2026-12-14T15:42:42Z",
           "free": true
         },
         {
@@ -124,7 +124,7 @@
           "status": "unknown",
           "reason": "未用金鑰檢查：模型仍在線上（需設定金鑰才能實測）",
           "listed": true,
-          "checkedAt": "2026-12-12T09:40:33Z",
+          "checkedAt": "2026-12-14T15:42:42Z",
           "free": true
         },
         {
@@ -133,7 +133,7 @@
           "status": "unknown",
           "reason": "未用金鑰檢查：模型仍在線上（需設定金鑰才能實測）",
           "listed": true,
-          "checkedAt": "2026-12-12T09:40:33Z",
+          "checkedAt": "2026-12-14T15:42:42Z",
           "free": true
         },
         {
@@ -142,7 +142,7 @@
           "status": "unknown",
           "reason": "未用金鑰檢查：模型仍在線上（需設定金鑰才能實測）",
           "listed": true,
-          "checkedAt": "2026-12-12T09:40:33Z",
+          "checkedAt": "2026-12-14T15:42:42Z",
           "free": true
         },
         {
@@ -151,7 +151,7 @@
           "status": "unknown",
           "reason": "未用金鑰檢查：模型仍在線上（需設定金鑰才能實測）",
           "listed": true,
-          "checkedAt": "2026-12-12T09:40:33Z",
+          "checkedAt": "2026-12-14T15:42:42Z",
           "free": true
         }
       ],
@@ -163,7 +163,7 @@
         "thinkingmachines/inkling-2-small"
       ],
       "lastRun": {
-        "at": "2026-12-12T09:40:33Z",
+        "at": "2026-12-14T15:42:42Z",
         "result": "keyless: 9 live, 0 retired or wrong"
       },
       "freeCatalogUrl": "https://api.ngc.nvidia.com/v2/search/catalog/resources/ENDPOINT?q=%7B%22filters%22%3A%5B%7B%22field%22%3A%22label%22%2C%22value%22%3A%22nim_type_preview%22%7D%5D%2C%22page%22%3A0%2C%22pageSize%22%3A200%2C%22query%22%3A%22%2A%22%7D"
