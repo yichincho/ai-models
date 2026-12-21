@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-14",
+  "updatedAt": "2026-12-21",
   "providers": {
     "GEMINI": {
       "label": "Gemini",
@@ -79,7 +79,7 @@
           "status": "unknown",
           "reason": "未用金鑰檢查：模型仍在線上（需設定金鑰才能實測）",
           "listed": true,
-          "checkedAt": "2026-12-14T15:42:42Z",
+          "checkedAt": "2026-12-21T07:18:25Z",
           "free": true
         },
         {
@@ -88,7 +88,7 @@
           "status": "unknown",
           "reason": "未用金鑰檢查：模型仍在線上（需設定金鑰才能實測）",
           "listed": true,
-          "checkedAt": "2026-12-14T15:42:42Z",
+          "checkedAt": "2026-12-21T07:18:25Z",
           "free": true
         },
         {
@@ -97,7 +97,7 @@
           "status": "unknown",
           "reason": "未用金鑰檢查：模型仍在線上（需設定金鑰才能實測）",
           "listed": true,
-          "checkedAt": "2026-12-14T15:42:42Z",
+          "checkedAt": "2026-12-21T07:18:25Z",
           "free": true
         },
         {
@@ -106,7 +106,7 @@
           "status": "unknown",
           "reason": "未用金鑰檢查：模型仍在線上（需設定金鑰才能實測）",
           "listed": true,
-          "checkedAt": "2026-12-14T15:42:42Z",
+          "checkedAt": "2026-12-21T07:18:25Z",
           "free": true
         },
         {
@@ -115,17 +115,17 @@
           "status": "unknown",
           "reason": "未用金鑰檢查：模型仍在線上（需設定金鑰才能實測）",
           "listed": true,
-          "checkedAt": "2026-12-14T15:42:42Z",
+          "checkedAt": "2026-12-21T07:18:25Z",
           "free": true
         },
         {
           "id": "mistralai/mistral-large-4-1t-a52b",
           "note": "Free Endpoint（2026-10-29 起）",
-          "status": "unknown",
-          "reason": "未用金鑰檢查：模型仍在線上（需設定金鑰才能實測）",
-          "listed": true,
-          "checkedAt": "2026-12-14T15:42:42Z",
-          "free": true
+          "status": "fail",
+          "reason": "HTTP 410: The model 'mistralai/mistral-large-4-1t-a52b' has reached its end of life on 2026-12-15T09:00:00Z and is no longer available.",
+          "listed": false,
+          "checkedAt": "2026-12-21T07:18:25Z",
+          "free": false
         },
         {
           "id": "stepfun-ai/step-5-preview",
@@ -133,7 +133,7 @@
           "status": "unknown",
           "reason": "未用金鑰檢查：模型仍在線上（需設定金鑰才能實測）",
           "listed": true,
-          "checkedAt": "2026-12-14T15:42:42Z",
+          "checkedAt": "2026-12-21T07:18:25Z",
           "free": true
         },
         {
@@ -142,7 +142,7 @@
           "status": "unknown",
           "reason": "未用金鑰檢查：模型仍在線上（需設定金鑰才能實測）",
           "listed": true,
-          "checkedAt": "2026-12-14T15:42:42Z",
+          "checkedAt": "2026-12-21T07:18:25Z",
           "free": true
         },
         {
@@ -151,20 +151,21 @@
           "status": "unknown",
           "reason": "未用金鑰檢查：模型仍在線上（需設定金鑰才能實測）",
           "listed": true,
-          "checkedAt": "2026-12-14T15:42:42Z",
+          "checkedAt": "2026-12-21T07:18:25Z",
           "free": true
         }
       ],
       "publicCheck": true,
       "discovered": [
         "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+        "nvidia/nemotron-3.5-decision-8b",
         "poolside/laguna-xs-2.1",
         "thinkingmachines/inkling-2-mini",
         "thinkingmachines/inkling-2-small"
       ],
       "lastRun": {
-        "at": "2026-12-14T15:42:42Z",
-        "result": "keyless: 9 live, 0 retired or wrong"
+        "at": "2026-12-21T07:18:25Z",
+        "result": "keyless: 8 live, 1 retired or wrong"
       },
       "freeCatalogUrl": "https://api.ngc.nvidia.com/v2/search/catalog/resources/ENDPOINT?q=%7B%22filters%22%3A%5B%7B%22field%22%3A%22label%22%2C%22value%22%3A%22nim_type_preview%22%7D%5D%2C%22page%22%3A0%2C%22pageSize%22%3A200%2C%22query%22%3A%22%2A%22%7D"
     },
