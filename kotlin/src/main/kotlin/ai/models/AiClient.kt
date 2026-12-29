@@ -103,7 +103,8 @@ class AiClient(val spec: ProviderSpec, private val key: String) {
     ): String {
         val raw = when (spec.format) {
             ApiFormat.GEMINI -> {
-                val config = JSONObject().put("temperature", temperature)
+                val config = JSONObject()
+                if (model != "gemini-helium" && !model.startsWith("gemini-4-")) config.put("temperature", temperature)
                 if (json) config.put("responseMimeType", "application/json")
                 val body = JSONObject()
                     .put("contents", JSONArray().put(JSONObject().put("role", "user")

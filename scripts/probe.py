@@ -31,7 +31,7 @@ TIMEOUT_SEC = 45
 # NVIDIA's free tier allows about 40 requests a minute; stay well below that.
 PAUSE_SEC = 2.0
 RETRY_CODES = {429, 500, 502, 503, 504}
-GEMINI_UNWANTED = ("image", "tts", "live", "audio", "embedding", "robotics", "computer", "native")
+GEMINI_UNWANTED = ("image", "tts", "live", "audio", "embedding", "robotics", "computer", "native", "transcribe", "decision", "translate")
 MAX_DISCOVERED = 30
 NOT_CHAT = ("embed", "rerank", "safety", "guard", "parse", "pii", "translate", "cosmos", "vision", "-vl-",
             "speaker", "pose", "proteina", "detector", "studiovoice", "bnr", "kumo", "ising", "decider")
